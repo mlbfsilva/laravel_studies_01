@@ -40,5 +40,11 @@ Route::view('/view2', 'home', ['myName' => "Maria Luiza B"]);
 //----------------------------------------------
 // ROUTE PARAMETERS
 //----------------------------------------------
+Route::get('/valor/{value}', [MainController::class, 'mostrarValor']);
+Route::get('/valores/{value1}/{value2}', [MainController::class, 'mostrarValores']);
+Route::get('/valores2/{value1}/{value2}', [MainController::class, 'mostrarValores2']);
 
+Route::get('/opcional/{value?}', [MainController::class, 'mostrarValorOpcional']); //para valores opcionais adiciona o ? no final da assinatura do onde ficara o valor, ex: {value?}
+Route::get('/opcional2/{value1}/{value2?}', [MainController::class, 'mostrarValorOpcional2']);
 
+Route::get('/user/{user_id}/post/{post_id}', [MainController::class, 'mostrarPosts']);
